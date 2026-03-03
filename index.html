@@ -1,0 +1,361 @@
+﻿<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worktop Corporation | Novaheat Stove</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #0d121f; scroll-behavior: smooth; }
+        .mission-card { background: linear-gradient(135deg, #1a2235 0%, #0d121f 100%); border: 1px solid rgba(255, 149, 0, 0.1); }
+        .hidden { display: none !important; }
+        @keyframes flicker { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.1); opacity: 1; } }
+        .flame-on { animation: flicker 0.6s infinite alternate; }
+        /* Style nshya y'idirishya rya Pilot */
+        .pilot-modal { background: rgba(13, 18, 31, 0.95); backdrop-blur: 10px; }
+        .stock-card { background: rgba(26, 34, 53, 0.6); border: 1px solid rgba(255, 149, 0, 0.1); transition: 0.3s; }
+        .stock-card:hover { border-color: #ff9500; }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+    <!-- NAVIGATION -->
+    <nav class="flex justify-between items-center px-6 md:px-10 py-6 sticky top-0 bg-[#0d121f]/80 backdrop-blur-md z-40 border-b border-white/5">
+        <div class="flex items-center gap-2">
+            <div class="bg-[#ff9500] p-1 rounded text-black font-bold px-2">W</div>
+            <div class="text-xs tracking-widest font-bold">WORKTOP<br><span class="text-[8px] opacity-60 uppercase">Corporation</span></div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-[10px] text-green-500 font-bold uppercase animate-pulse">● System Live</span>
+            <!-- Buto yahindutse ikaba JOIN THE PILOT PROGRAM ifungura Stock -->
+            <button onclick="togglePilotModal()" class="bg-[#ff9500] text-black text-xs font-bold px-6 py-2 rounded-full hover:bg-white transition uppercase shadow-lg shadow-orange-500/20">JOIN THE PILOT PROGRAM</button>
+        </div>
+    </nav>
+
+    <!-- PILOT PROGRAM MODAL (STOCK SECTION) -->
+    <div id="pilotModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-black/80" onclick="togglePilotModal()"></div>
+        <div class="pilot-modal relative w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-[2.5rem] border border-white/10 p-8 md:p-12">
+            <button onclick="togglePilotModal()" class="absolute top-6 right-8 text-3xl font-light text-slate-400 hover:text-white">&times;</button>
+            
+            <h2 class="text-3xl font-black italic uppercase text-[#ff9500] mb-2 text-center">Novaheat Pilot Stock</h2>
+            <p class="text-center text-slate-400 text-sm mb-12">Hitamo ibikoresho ushaka kugura muri gahunda y'igerageza.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- IGICE CYA 1: UBWORKO BW'AMASHYIGA (5 Photos) -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold italic border-b border-[#ff9500]/30 pb-2">1. Ubwoko bw'Amashyiga</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="stock-card p-3 rounded-2xl flex items-center gap-3">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex-shrink-0"></div> <!-- Replace with actual image -->
+                            <div><p class="text-xs font-bold">Novaheat V1 Pro</p><p class="text-[10px] text-slate-500 italic text-green-500">Available</p></div>
+                        </div>
+                        <div class="stock-card p-3 rounded-2xl flex items-center gap-3">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex-shrink-0"></div>
+                            <div><p class="text-xs font-bold">Novaheat Mini Smart</p><p class="text-[10px] text-slate-500 italic text-green-500">Available</p></div>
+                        </div>
+                        <div class="stock-card p-3 rounded-2xl flex items-center gap-3">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex-shrink-0"></div>
+                            <div><p class="text-xs font-bold">Novaheat Family Eco</p><p class="text-[10px] text-slate-500 italic text-green-500">Available</p></div>
+                        </div>
+                        <div class="stock-card p-3 rounded-2xl flex items-center gap-3">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex-shrink-0"></div>
+                            <div><p class="text-xs font-bold">Novaheat Industrial</p><p class="text-[10px] text-slate-500 italic text-green-500">Available</p></div>
+                        </div>
+                        <div class="stock-card p-3 rounded-2xl flex items-center gap-3">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex-shrink-0"></div>
+                            <div><p class="text-xs font-bold">Novaheat Portable</p><p class="text-[10px] text-slate-500 italic text-green-500">Available</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IGICE CYA 2: IBIKORESHO BYO MUGIKONI SMART (5 Photos) -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold italic border-b border-[#ff9500]/30 pb-2">2. Smart Kitchen Tools</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="stock-card p-3 rounded-2xl flex items-center gap-3">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex-shrink-0"></div>
+                            <div><p class="text-xs font-bold">Smart Kettle V2</p><p class="text-[10px] text-slate-500">Connected Device</p></div>
+                        </div>
+                        <div class="stock-card p-3 rounded-2xl flex items-center gap-3">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex-shrink-0"></div>
+                            <div><p class="text-xs font-bold">Digital Food Scale</p><p class="text-[10px] text-slate-500">Smart Sensor</p></div>
+                        </div>
+                        <div class="stock-card p-3 rounded-2xl flex items-center gap-3">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex-shrink-0"></div>
+                            <div><p class="text-xs font-bold">Auto Stirrer</p><p class="text-[10px] text-slate-500">USB Charged</p></div>
+                        </div>
+                        <div class="stock-card p-3 rounded-2xl flex items-center gap-3">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex-shrink-0"></div>
+                            <div><p class="text-xs font-bold">Smart Lid Cover</p><p class="text-[10px] text-slate-500">Heat Sensor</p></div>
+                        </div>
+                        <div class="stock-card p-3 rounded-2xl flex items-center gap-3">
+                            <div class="w-16 h-16 bg-slate-800 rounded-lg flex-shrink-0"></div>
+                            <div><p class="text-xs font-bold">Smart Pan</p><p class="text-[10px] text-slate-500">Teflon Coated</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IGICE CYA 3: IBICE BY'ISHYIGA (KUGURA) -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold italic border-b border-[#ff9500]/30 pb-2">3. Ibice n'Ibikoresho</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="stock-card p-4 rounded-2xl">
+                            <div class="w-full h-24 bg-slate-800 rounded-xl mb-3"></div>
+                            <div class="flex justify-between items-center">
+                                <div><p class="text-xs font-bold">Heating Element</p><p class="text-[10px] text-[#ff9500]">25,000 RWF</p></div>
+                                <button class="bg-[#ff9500] text-black px-3 py-1 rounded-lg text-[10px] font-bold">GURA</button>
+                            </div>
+                        </div>
+                        <div class="stock-card p-4 rounded-2xl">
+                            <div class="w-full h-24 bg-slate-800 rounded-xl mb-3"></div>
+                            <div class="flex justify-between items-center">
+                                <div><p class="text-xs font-bold">Smart Controller</p><p class="text-[10px] text-[#ff9500]">45,000 RWF</p></div>
+                                <button class="bg-[#ff9500] text-black px-3 py-1 rounded-lg text-[10px] font-bold">GURA</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="landingPage">
+        <!-- HERO SECTION -->
+        <main class="max-w-6xl mx-auto px-6 md:px-10 py-10 md:py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center text-left">
+            <div class="space-y-6">
+                <h1 class="text-3xl md:text-5xl font-black uppercase leading-tight italic">Show your involvement in <span class="text-[#ff9500]">Energy Saving</span></h1>
+                <p class="text-slate-400 max-w-md">Novaheat Stove yubatswe ngo ikemure ikibazo cy'ikoreshwa ry'inkwi nyinshi n'imyotsi yangiza ubuzima mu Rwanda.</p>
+                <div class="flex gap-4">
+                    <div class="h-1 w-20 bg-[#ff9500] rounded-full"></div>
+                    <div class="h-1 w-10 bg-white/10 rounded-full"></div>
+                </div>
+            </div>
+            <div class="mission-card p-8 rounded-[2rem] shadow-2xl border-l-4 border-[#ff9500]">
+                <h3 class="text-xl font-bold italic mb-6 text-[#ff9500]">Our Mission</h3>
+                <p class="text-slate-300 italic text-lg leading-relaxed mb-10">"To be a pillar of strength in transforming people's lives through high-quality Novaheat Stoves."</p>
+            </div>
+        </main>
+
+        <!-- ABOUT / HISTORY SECTION -->
+        <section class="max-w-6xl mx-auto px-6 md:px-10 py-16 border-y border-white/5 bg-[#1a2235]/10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center text-left">
+                <div class="space-y-6">
+                    <h2 class="text-[#ff9500] font-black text-sm uppercase tracking-[0.3em]">Amateka ya Worktop Corp</h2>
+                    <h3 class="text-3xl font-bold italic">Inzira y'Intego n'Igisubizo</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        Worktop Corporation yavutse mu rwego rwo gushaka umuti urambye ku bibazo by'ingufu mu Rwanda. Twatangiye urugendo dushaka guhuza **ubuzima bwiza** n'**ikoranabuhanga rigezweho**. 
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-[#1a2235] p-6 rounded-3xl border border-[#ff9500]/10 text-center">
+                        <span class="text-3xl font-black text-[#ff9500]">2024</span>
+                        <p class="text-[10px] uppercase text-slate-500 mt-2">Igihe twatangiriye</p>
+                    </div>
+                    <div class="bg-[#1a2235] p-6 rounded-3xl border border-[#ff9500]/10 text-center">
+                        <span class="text-3xl font-black text-[#ff9500]">60%</span>
+                        <p class="text-[10px] uppercase text-slate-500 mt-2">Kuzigama Ingufu</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STOVE CONTROL -->
+        <section class="max-w-2xl mx-auto px-6 py-20 text-center">
+            <div class="bg-[#1a2235] p-6 md:p-10 rounded-3xl border border-[#ff9500]/20 shadow-2xl">
+                <h2 class="text-lg font-bold mb-6 italic uppercase tracking-widest">Uko wa control ishyiga ryawe</h2>
+                <div class="flex flex-col md:flex-row gap-3">
+                    <input type="text" id="stoveCode" onkeypress="if(event.key==='Enter') checkStove()" placeholder="Code: 0087.VN or NM00.2S" class="flex-1 bg-black/30 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-[#ff9500] text-white font-mono">
+                    <button onclick="checkStove()" class="bg-white text-black font-black px-8 py-3 rounded-xl hover:bg-[#ff9500] transition uppercase">Emeza</button>
+                </div>
+                <div id="statusMessage" class="mt-8 font-bold"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CHAT ROBOT UI -->
+    <div id="chatBox" class="fixed bottom-24 right-6 w-80 bg-[#1a2235] border border-[#ff9500]/30 rounded-2xl shadow-2xl z-50 overflow-hidden hidden">
+        <div class="bg-[#ff9500] p-4 text-black font-bold flex justify-between items-center text-sm">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-600 rounded-full animate-pulse"></span>
+                <span>🔥 NovaBot Assistant</span>
+            </div>
+            <button onclick="toggleChat()" class="text-2xl font-black">&times;</button>
+        </div>
+        <div id="chatContent" class="h-64 overflow-y-auto p-4 text-[11px] space-y-3 flex flex-col bg-[#0d121f]">
+            <div class="bg-white/10 p-2 rounded-lg self-start text-slate-300">Muraho! Ndi hano ngo nkwereke amakuru yose ya Worktop Corporation. Mbaza icyo wifuza kuri Novaheat cyangwa amateka yacu!</div>
+        </div>
+        <div class="p-3 border-t border-white/10 flex gap-2 bg-[#1a2235]">
+            <input type="text" id="chatInput" onkeypress="if(event.key==='Enter') askBot()" placeholder="Baza ikibazo..." class="flex-1 bg-black/40 border border-white/10 rounded-lg px-2 py-2 text-xs outline-none focus:border-[#ff9500]">
+            <button onclick="askBot()" class="bg-[#ff9500] text-black px-3 py-1 rounded-lg font-bold">👉</button>
+        </div>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <button onclick="toggleChat()" class="fixed bottom-6 right-6 bg-[#ff9500] p-4 rounded-full shadow-lg z-40 hover:scale-110 transition border-4 border-[#0d121f] shadow-orange-500/20">
+        <span class="text-black font-bold text-xl">💬</span>
+    </button>
+<!-- FOOTER -->
+    <footer class="bg-black text-white py-12 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 text-left text-sm">
+            <div>
+                <h2 class="text-2xl font-black italic text-[#ff9500]">WORKTOP CORP.</h2>
+                <p class="text-slate-500 mt-2">Clean energy solutions for a sustainable Rwanda.</p>
+            </div>
+            <div>
+                <h3 class="font-bold uppercase mb-4">Menu</h3>
+                <p class="text-slate-500">Home / Shop / About</p>
+            </div>
+            <div>
+                <h3 class="font-bold uppercase mb-4">Contact</h3>
+                <p class="text-slate-500 italic mb-4 text-xs">info@worktopcorp.com</p>
+                <!-- WHATSAPP BUTTON (FOR COMPETITION) -->
+                <a href="https://wa.me" target="_blank" class="bg-green-600 text-white px-4 py-2 rounded-lg font-bold flex items-center gap-2 w-fit text-[10px]">
+                    <span class="text-lg">💬</span> WHATSAPP SUPPORT
+                </a>
+            </div>
+            <div>
+                <h3 class="font-bold uppercase mb-4">Quick Message</h3>
+                <button class="bg-white text-black px-4 py-2 rounded font-bold hover:bg-[#ff9500] transition">Send Email</button>
+            </div>
+        </div>
+        <p class="text-center text-[10px] text-slate-700 mt-10 uppercase tracking-widest">&copy; 2024 Worktop Corporation Rwanda | Designed with IoT Vision</p>
+    </footer>
+ 
+<script>
+        let stoveInterval;
+        let currentBalance = 3489.64;
+
+        function checkStove() {
+            let code = document.getElementById('stoveCode').value.trim().toUpperCase();
+            const msg = document.getElementById('statusMessage');
+            if(stoveInterval) clearInterval(stoveInterval);
+
+            const flame = `<div id="fire" class="flex justify-center gap-1 mb-4 flame-on"><div class="w-4 h-6 bg-orange-500 rounded-full shadow-[0_0_15px_orange]"></div><div class="w-3 h-4 bg-red-600 rounded-full"></div></div>`;
+
+            if (code === "0087.VN") {
+                let m = 27, s = 18;
+                msg.innerHTML = `<div class="bg-black/50 p-6 rounded-2xl border border-[#ff9500] text-left">
+                    ${flame}
+                    <p class="text-xl font-bold">Rimaze <span id="m_v">${m}</span>m na <span id="s_v">${s}</span>s riri kwaka.</p>
+                    <button id="pBtn" onclick="toggleStove()" class="w-full bg-red-600 py-3 rounded-xl font-bold text-white mt-4 uppercase">ZIMYA ISHYIGA (OFF)</button>
+                    <div class="text-[13px] opacity-80 mt-4 border-t border-white/10 pt-4 space-y-1">
+                        <p>🍲 Ibishyimbo: 450 RWF | 🍠 Ibijumba: 216.8 RWF</p>
+                        <p>🍚 Umuceri: 197.3 RWF | 🍌 Ibitoki: 180.3 RWF</p>
+                    </div>
+                </div>`;
+                stoveInterval = setInterval(() => {
+                    s++; if(s==60){m++; s=0;}
+                    if(document.getElementById('m_v')){ document.getElementById('m_v').innerText = m; document.getElementById('s_v').innerText = s.toString().padStart(2,'0'); }
+                }, 1000);
+            } 
+            else if (code === "NM00.2S") {
+                const usageData = [450, 320, 600, 200, 550, 400, 300];
+                const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+                let graphHTML = `<div class="flex items-end justify-between gap-2 h-20 mt-4 border-b border-white/20 pb-1">`;
+                usageData.forEach((val, i) => {
+                    let height = (val / 700) * 100;
+                    graphHTML += `<div class="flex flex-col items-center flex-1">
+                        <div class="text-[7px] text-green-400 mb-1">${val}</div>
+                        <div class="w-full bg-green-500/40 border-t-2 border-green-400" style="height: ${height}%"></div>
+                        <div class="text-[8px] mt-1 opacity-70 uppercase">${days[i]}</div>
+                    </div>`;
+                });
+                graphHTML += `</div>`;
+
+                msg.innerHTML = `<div class="bg-black/50 p-8 rounded-[2rem] border-2 border-green-500/50 text-left shadow-2xl">
+                    <div id="fire" style="display:none" class="flex justify-center gap-1 mb-4 flame-on"><div class="w-4 h-6 bg-orange-500 rounded-full shadow-[0_0_15px_orange]"></div></div>
+                    <p class="text-2xl text-green-500 font-black italic">NM00.2S Active</p>
+                    <p class="text-xs text-slate-500 mb-6 uppercase tracking-widest">Amezi 6 | Umuriro: 28,450.50 RWF</p>
+                    
+                    <!-- NEW SAFETY STATUS BOX (FOR COMPETITION) -->
+                    <div class="mt-2 mb-4 p-2 bg-green-900/20 border border-green-500/30 rounded-xl flex items-center gap-2">
+                        <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span></span>
+                        <span class="text-[9px] text-green-400 uppercase font-bold tracking-widest">System Safety: Secure & Connected</span>
+                    </div>
+
+                    <button id="pBtn" onclick="toggleStove()" class="w-full bg-green-600 py-4 rounded-2xl font-black text-white mb-4 uppercase tracking-widest transition-all">ATSA ISHYIGA (ON)</button>
+                    
+                    <div id="balInfo" class="p-4 bg-blue-900/30 rounded-2xl text-sm mb-4 border border-blue-500/30 flex justify-between items-center">
+                        <span>💰 Balance: <b id="bal_val" class="text-lg font-mono">${currentBalance.toFixed(2)}</b> RWF</span>
+                    </div>
+
+                    <div class="bg-white/5 p-4 rounded-2xl mb-6">
+                        <h4 class="text-[10px] uppercase font-black text-green-500 mb-2">Imikoreshereze y'iminsi 7 (RWF)</h4>
+                        ${graphHTML}
+                    </div>
+
+                    <div class="text-[14px] space-y-3 opacity-90 border-t border-white/10 pt-6">
+                        <h4 class="text-green-500 font-black uppercase text-xs">Raporo y'Imitekere</h4>
+                        <p class="flex justify-between"><span>🍲 Ibishyimbo (4kg+)</span> <span>432.67 RWF</span></p>
+                        <p class="flex justify-between"><span>🍠 Ibijumba/Imyumbati</span> <span>203.29 RWF</span></p>
+                        <p class="flex justify-between"><span>🍚 Umuceri (5kg+)</span> <span>182.97 RWF</span></p>
+                    </div>
+                </div>`;
+            } else {
+                msg.innerHTML = `<p class="text-red-500 italic">Iyo code ntabwo izwi muri Worktop Corp!</p>`;
+            }
+
+            window.toggleStove = function() {
+                const fire = document.getElementById('fire');
+                const btn = document.getElementById('pBtn');
+                if (fire.style.display === "none") {
+                    fire.style.display = "flex";
+                    btn.innerText = "ZIMYA ISHYIGA (OFF)";
+                    btn.className = "w-full bg-red-600 py-4 rounded-2xl font-black text-white mb-4 uppercase transition-all shadow-lg shadow-red-900/20";
+                } else {
+                    fire.style.display = "none";
+                    btn.innerText = "ATSA ISHYIGA (ON)";
+                    btn.className = "w-full bg-green-600 py-4 rounded-2xl font-black text-white mb-4 uppercase transition-all shadow-lg shadow-green-900/20";
+                }
+            };
+        }
+
+        // --- CHATBOT FUNCTIONS ---
+        function toggleChat() {
+            document.getElementById('chatBox').classList.toggle('hidden');
+        }
+
+        const novaKnowledge = {
+            "intego": "Intego ya Worktop Corp ni kuba inkingi ya mwamba mu guhindura ubuzima bw'abantu binyuze mu mashyiga ya Novaheat yaramba kandi adahumanya.",
+            "ishyiga": "Novaheat Stove ni ishyiga rya kijyambere rikoresha ikoranabuhanga ryo kuzigama umuriro no kugabanya imyotsi. Rifite na Smart Control binyuze mu kwinjiza code hano.",
+            "igiciro": "Ibiciro byacu biterwa na model uhisemo: 0087.VN cyangwa NM00.2S. Twandikire kuri info@worktopcorp.com uone lisiti.",
+            "kuzigama": "Ukoresheje Novaheat, ushobora kuzigama kugeza kuri 60% by'amafaranga wakoreshaga ku nwi cyangwa amakara.",
+            "amateka": "Worktop Corp yatangiye urugendo ishaka guhuza ubuzima bwiza n'ikoranabuhanga, ikemura ibibazo by'ingufu mu Rwanda guhera muri 2024.",
+            "amateka yacu": "Worktop Corp yatangiye gufasha abaturage guteka mu buryo buhendutse kandi burinda ibidukikije binyuze mu mashyiga Novaheat.",
+            "ibishyimbo": "Guteka ibishyimbo (4kg+) bishobora kugutwara amafaranga ari hafi 432.67 RWF gusa.",
+            "umuceri": "Guteka umuceri (5kg+) bikoresha hafi 182.97 RWF ukoresheje Novaheat.",
+            "ibijumba": "Guteka ibijumba cyangwa imyumbati bikoresha hafi 203.29 RWF.",
+            "irushanwa": "Uyu mushinga urimo kwitabira amarushanwa nk'igihamya cy'uko urubyiruko rw'u Rwanda rufite ibisubizo by'ikoranabuhanga (IoT) ku bibazo by'ibidukikije.",
+            "safety": "Ishyiga rya Novaheat rifite umutekano usesuye (Secure Status). Ribuza imyotsi yangiza ubuzima kandi rikanarinda ko habaho gukoresha umuriro nabi.",
+            "muraho": "Muraho neza! Ndi NovaBot, niteguye kugufasha kumenya amateka n'imikorere ya Worktop Corporation.",
+            "creator": "Ubu bwenge bwubatswe na Worktop Corp Team ikuriwe na visionnaire w'imyaka 20!"
+        };
+
+        function askBot() {
+            const input = document.getElementById('chatInput');
+            const content = document.getElementById('chatContent');
+            const query = input.value.toLowerCase().trim();
+            if(!query) return;
+
+            content.innerHTML += `<div class="bg-[#ff9500]/20 p-2 rounded-lg self-end border border-[#ff9500]/30 text-white text-[10px]">${input.value}</div>`;
+            
+            let response = "Mwihangane, icyo ntabwo nkizi neza. Ariko dushobora kugufasha unyuze kuri WhatsApp iri muri Footer cyangwa ukatubaza ku bijyanye n'amateka, umutekano (safety), cyangwa ishyiga.";
+            
+            for (let key in novaKnowledge) {
+                if (query.includes(key)) {
+                    response = novaKnowledge[key];
+                    break;
+                }
+            }
+
+            setTimeout(() => {
+                content.innerHTML += `<div class="bg-white/10 p-2 rounded-lg self-start text-[#ff9500] border-l-2 border-[#ff9500]"><b>NovaBot:</b> ${response}</div>`;
+                content.scrollTop = content.scrollHeight;
+            }, 600);
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
